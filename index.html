@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEGATRON GAMER</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            color: #fffdfd;
+            background: url(bd02a9cb863325d66eee655f64aab12a.jpg);
+            background-size: cover;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Particle canvas */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        header, section {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            background: rgba(0,0,0,0.6);
+            margin: 20px;
+            border-radius: 15px;
+            padding: 50px 20px;
+        }
+
+        header img {
+            width: 150px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin: 20px 0 10px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+        }
+
+        .logo {
+            width: 120px;
+            margin-top: 20px;
+        }
+
+        .video-container {
+            position: relative;
+            width: 80%;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+
+        .video-container video {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        /* Gallery */
+        .gallery {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            gap: 15px;
+            scroll-behavior: smooth;
+        }
+
+        .gallery img {
+            width: 250px;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px #ff4c00;
+        }
+
+        .scroll-btn {
+            cursor: pointer;
+            background: rgba(4, 219, 165, 0.8);
+            border: none;
+            color: #fff;
+            font-size: 20px;
+            padding: 10px 20px;
+            margin: 10px;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .scroll-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px #05e4c6;
+        }
+
+        .contact a {
+            display: inline-block;
+            margin: 10px;
+            padding: 12px 25px;
+            background: #ff4c00;
+            color: #fff;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+        }
+
+        .contact a:hover {
+            background: #ff8200;
+            transform: scale(1.1);
+            box-shadow: 0 0 15px #ff4c00;
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<header>
+    <img src="1000143386.jpg" alt="Megatron Gamer">
+    <h1>HII GUYS NA UNGA MEGATRON GAMER</h1>
+    <p>FREE FIRE</p>
+    <img src="2c63b0704e87a112d76f8fc65e789b43.jpg" alt="Free Fire Logo" class="logo">
+</header>
+
+<section>
+    <h2>About Me</h2>
+    <p> FREE FIRE | GAMING LIVE </p>
+    <a href="https://mtg-tom.vercel.app/" target="_blank">SECOND WEB PAGE BROO </a>
+
+    <div class="video-container">
+        <video controls autoplay loop muted>
+            <source src="InShot_20250501_134218157.mp4" type="video/mp4">
+        </video>
+    </div>
+</section>
+
+<section>
+    <h2>MY GAME ID BROO!!</h2>
+   
+    <div class="gallery" id="gallery">
+        <img src="WhatsApp Image 2025-09-09 at 00.17.49_0e8ee6f7.jpg" alt="MTG TOM 1M">
+        <img src="WhatsApp Image 2025-09-09 at 00.17.50_a3cdbda6.jpg" alt="MTG TOM 1M">
+        <img src="WhatsApp Image 2025-09-09 at 00.17.49_13c66dc9.jpg" alt="MTG TOM 1M">
+        <img src="WhatsApp Image 2025-09-09 at 00.17.50_7c6db7e1.jpg" alt="MTG TOM 1M">
+        <img src="WhatsApp Image 2025-09-09 at 00.17.49_0e8ee6f7.jpg" alt="MTG TOM 1M">
+        <img src="WhatsApp Image 2025-09-09 at 00.17.49_0e8ee6f7.jpg" alt="MTG TOM 1M">
+    </div>
+</section>
+
+<section class="contact">
+    <h2>Contact Me</h2>
+    <a href="megatrongamer.07@gmail.com" target="_blank">Gmail</a>
+    <a href="MTG_FAMILY_FF" target="_blank">Instagram</a>
+    <a href="https://discord.com/users/youri" target="_blank">Discord</a>
+</section>
+
+<script>
+    // Gallery scroll
+    const gallery = document.getElementById('gallery');
+    function scrollLeft() { gallery.scrollBy({ left: -300, behavior: 'smooth' }); }
+    function scrollRight() { gallery.scrollBy({ left: 300, behavior: 'smooth' }); }
+
+    // Particle background
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+    });
+
+    const particles = [];
+    for (let i = 0; i < 100; i++) {
+        particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            radius: Math.random() * 3 + 1,
+            speedX: (Math.random() - 0.5) * 1,
+            speedY: (Math.random() - 0.5) * 1,
+        });
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, width, height);
+        particles.forEach(p => {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fillStyle = '#ff4c00';
+            ctx.fill();
+            p.x += p.speedX;
+            p.y += p.speedY;
+
+            if(p.x < 0) p.x = width;
+            if(p.x > width) p.x = 0;
+            if(p.y < 0) p.y = height;
+            if(p.y > height) p.y = 0;
+        });
+        requestAnimationFrame(animate);
+    }
+    animate();
+</script>
+
+</body>
+</html>
